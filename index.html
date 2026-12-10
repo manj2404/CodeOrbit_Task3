@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CALCORA - a smart scientific calculator with history, memory, themes and keyboard support.">
+  <title>CALCORA | Smart Scientific Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <!-- ================= CALCULATOR ================= -->
+    <section class="calculator card" aria-label="Calculator">
+
+      <header class="calc-header">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">∑</span>
+          <div>
+            <h1>CALCORA</h1>
+            <p>Smart Scientific Calculator</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="segmented" role="group" aria-label="Angle mode">
+            <button type="button" data-angle="DEG" aria-pressed="true">DEG</button>
+            <button type="button" data-angle="RAD" aria-pressed="false">RAD</button>
+          </div>
+          <button type="button" class="icon-btn" id="themeToggle" data-action="theme" aria-label="Switch theme" title="Switch theme">☀</button>
+        </div>
+      </header>
+
+      <!-- Display -->
+      <div class="display" id="display" aria-live="polite">
+        <div class="display-top">
+          <span class="badge" id="angleIndicator">DEG</span>
+          <span class="badge badge-mem" id="memIndicator" hidden>M</span>
+          <button type="button" class="copy-btn" data-action="copy" title="Copy result (Ctrl+C)" aria-label="Copy result">⧉ Copy</button>
+        </div>
+        <div class="expression" id="expression">0</div>
+        <div class="result" id="result"></div>
+      </div>
+
+      <!-- Memory row -->
+      <div class="memory-row" role="group" aria-label="Memory functions">
+        <button type="button" class="key key-mem" data-action="mc" title="Memory clear">MC</button>
+        <button type="button" class="key key-mem" data-action="mr" title="Memory recall">MR</button>
+        <button type="button" class="key key-mem" data-action="mplus" title="Add to memory">M+</button>
+        <button type="button" class="key key-mem" data-action="mminus" title="Subtract from memory">M−</button>
+        <button type="button" class="key key-mem" data-action="ms" title="Memory store">MS</button>
+      </div>
+
+      <!-- Keypad -->
+      <div class="keypad">
+        <!-- Scientific -->
+        <button type="button" class="key key-fn" data-insert="sin(" data-kind="fn" data-key="s">sin</button>
+        <button type="button" class="key key-fn" data-insert="cos(" data-kind="fn" data-key="c">cos</button>
+        <button type="button" class="key key-fn" data-insert="tan(" data-kind="fn" data-key="t">tan</button>
+        <button type="button" class="key key-fn" data-insert="log(" data-kind="fn" data-key="l">log</button>
+        <button type="button" class="key key-fn" data-insert="ln(" data-kind="fn" data-key="n">ln</button>
+
+        <button type="button" class="key key-fn" data-insert="√(" data-kind="fn" data-key="r">√x</button>
+        <button type="button" class="key key-fn" data-insert="^2" data-kind="post">x²</button>
+        <button type="button" class="key key-fn" data-insert="^" data-kind="op" data-key="^">xʸ</button>
+        <button type="button" class="key key-fn" data-insert="!" data-kind="post" data-key="!">x!</button>
+        <button type="button" class="key key-fn" data-insert="^(−1)" data-kind="post">1/x</button>
+
+        <button type="button" class="key key-fn" data-insert="π" data-kind="value" data-key="p">π</button>
+        <button type="button" class="key key-fn" data-insert="e" data-kind="value" data-key="e">e</button>
+        <button type="button" class="key key-fn" data-insert="e^(" data-kind="fn">eˣ</button>
+        <button type="button" class="key key-fn" data-insert="10^(" data-kind="fn">10ˣ</button>
+        <button type="button" class="key key-fn" data-insert="abs(" data-kind="fn">|x|</button>
+
+        <button type="button" class="key key-fn" data-action="rand" data-key="?" title="Random number (0–1)">Rand</button>
+        <button type="button" class="key key-fn" data-insert="Ans" data-kind="value" data-key="a" title="Previous answer">Ans</button>
+        <button type="button" class="key key-fn" data-insert="(" data-kind="fn" data-key="(">(</button>
+        <button type="button" class="key key-fn" data-insert=")" data-kind="close" data-key=")">)</button>
+        <button type="button" class="key key-fn" data-insert="%" data-kind="post" data-key="%">%</button>
+
+        <!-- Main -->
+        <button type="button" class="key" data-insert="7" data-key="7">7</button>
+        <button type="button" class="key" data-insert="8" data-key="8">8</button>
+        <button type="button" class="key" data-insert="9" data-key="9">9</button>
+        <button type="button" class="key key-op" data-insert="÷" data-kind="op" data-key="/" aria-label="Divide">÷</button>
+        <button type="button" class="key key-danger" data-action="clear" data-key="Escape Delete" title="All clear (Esc)">AC</button>
+
+        <button type="button" class="key" data-insert="4" data-key="4">4</button>
+        <button type="button" class="key" data-insert="5" data-key="5">5</button>
+        <button type="button" class="key" data-insert="6" data-key="6">6</button>
+        <button type="button" class="key key-op" data-insert="×" data-kind="op" data-key="* x" aria-label="Multiply">×</button>
+        <button type="button" class="key key-op" data-action="back" data-key="Backspace" title="Backspace" aria-label="Backspace">⌫</button>
+
+        <button type="button" class="key" data-insert="1" data-key="1">1</button>
+        <button type="button" class="key" data-insert="2" data-key="2">2</button>
+        <button type="button" class="key" data-insert="3" data-key="3">3</button>
+        <button type="button" class="key key-op" data-insert="−" data-kind="op" data-key="-" aria-label="Subtract">−</button>
+        <button type="button" class="key key-op" data-insert="−" data-kind="neg" title="Negative number">(−)</button>
+
+        <button type="button" class="key span-2" data-insert="0" data-key="0">0</button>
+        <button type="button" class="key" data-insert="." data-key=". ,">.</button>
+        <button type="button" class="key key-op" data-insert="+" data-kind="op" data-key="+" aria-label="Add">+</button>
+        <button type="button" class="key key-equals" data-action="equals" data-key="Enter =" aria-label="Equals">=</button>
+      </div>
+
+      <details class="shortcuts">
+        <summary>⌨ Keyboard shortcuts</summary>
+        <ul>
+          <li><kbd>0–9</kbd> <kbd>.</kbd> <kbd>+ − * /</kbd> <kbd>^</kbd> <kbd>( )</kbd> <kbd>!</kbd> <kbd>%</kbd> type directly</li>
+          <li><kbd>Enter</kbd> / <kbd>=</kbd> calculate · <kbd>Backspace</kbd> delete · <kbd>Esc</kbd> clear</li>
+          <li><kbd>S</kbd> sin · <kbd>C</kbd> cos · <kbd>T</kbd> tan · <kbd>L</kbd> log · <kbd>N</kbd> ln · <kbd>R</kbd> √</li>
+          <li><kbd>P</kbd> π · <kbd>E</kbd> e · <kbd>A</kbd> Ans · <kbd>?</kbd> random · <kbd>D</kbd> DEG/RAD</li>
+          <li><kbd>Ctrl</kbd> + <kbd>C</kbd> copy result</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <aside class="history card" aria-label="Calculation history">
+      <div class="history-header">
+        <h2>History</h2>
+        <button type="button" class="text-btn" id="clearHistory">Clear</button>
+      </div>
+      <p class="history-hint">Tap an expression to edit it, or an answer to reuse it.</p>
+      <ul class="history-list" id="historyList"></ul>
+      <p class="history-empty" id="historyEmpty">No calculations yet.<br>Your recent results will appear here.</p>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">CALCORA · CodeOrbit Internship · Task 3</footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
